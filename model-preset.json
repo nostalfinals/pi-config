@@ -13,6 +13,16 @@
       "thinkingLevel": "medium"
     },
     {
+      "provider": "stepfun",
+      "model": "step-5",
+      "thinkingLevel": "high"
+    },
+    {
+      "provider": "minimax-cn",
+      "model": "MiniMax-M4",
+      "thinkingLevel": "high"
+    },
+    {
       "provider": "deepseek",
       "model": "deepseek-flash",
       "thinkingLevel": "high"

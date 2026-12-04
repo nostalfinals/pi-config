@@ -1,6 +1,75 @@
 {
   "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
+    "stepfun": {
+      "name": "StepFun",
+      "baseUrl": "https://api.stepfun.com/v1",
+      "api": "openai-completions",
+      "apiKey": "$STEPFUN_API_KEY",
+      "compat": {
+        "supportsStore": false,
+        "maxTokensField": "max_tokens"
+      },
+      "models": [
+        {
+          "id": "step-5",
+          "name": "Step 5",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": ["text", "image"],
+          "cost": {
+            "input": 1,
+            "output": 2.7,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "promptCache": {
+            "short": 600
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 65536
+        }
+      ]
+    },
+    "minimax-cn": {
+      "models": [
+        {
+          "id": "MiniMax-M4",
+          "name": "MiniMax-M4",
+          "api": "anthropic-messages",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "compat": {
+            "forceAdaptiveThinking": true
+          },
+          "input": ["text"],
+          "cost": {
+            "input": 0.747,
+            "output": 2.988,
+            "cacheRead": 0.0448,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 262144
+        }
+      ]
+    },
     "kimi-coding": {
       "modelOverrides": {
         "kimi-for-coding": {
