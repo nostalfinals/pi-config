@@ -15,7 +15,7 @@
     {
       "provider": "minimax-cn",
       "model": "MiniMax-M4",
-      "thinkingLevel": "high"
+      "thinkingLevel": "medium"
     },
     {
       "provider": "deepseek",
