@@ -10,7 +10,7 @@
     {
       "provider": "stepfun",
       "model": "step-5",
-      "thinkingLevel": "high"
+      "thinkingLevel": "medium"
     },
     {
       "provider": "minimax-cn",
