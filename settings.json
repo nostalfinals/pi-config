@@ -8,8 +8,7 @@
   "cacheWarming": "idle",
   "hideThinkingBlock": true,
   "packages": [
-    "npm:pi-compact-thinking",
-    "https://github.com/earendil-works/pi-claude-code"
+    "npm:pi-compact-thinking"
   ],
   "terminal": {
     "showTerminalProgress": true,

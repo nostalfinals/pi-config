@@ -2,15 +2,10 @@
   "shortcut": "ctrl+k",
   "presets": [
     {
-      "provider": "claude-code",
-      "model": "claude-opus-5-5",
-      "thinkingLevel": "medium",
-      "default": true
-    },
-    {
       "provider": "openai-codex",
       "model": "gpt-6.2-sol",
-      "thinkingLevel": "medium"
+      "thinkingLevel": "medium",
+      "default": true
     },
     {
       "provider": "stepfun",

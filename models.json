@@ -58,7 +58,7 @@
           "compat": {
             "forceAdaptiveThinking": true
           },
-          "input": ["text"],
+          "input": ["text", "image"],
           "cost": {
             "input": 0.747,
             "output": 2.988,
