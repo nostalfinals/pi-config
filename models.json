@@ -3,12 +3,11 @@
   "providers": {
     "stepfun": {
       "name": "StepFun",
-      "baseUrl": "https://api.stepfun.com/v1",
-      "api": "openai-completions",
-      "apiKey": "$STEPFUN_API_KEY",
+      "baseUrl": "https://api.stepfun.ai/step_plan",
+      "api": "anthropic-messages",
+      "apiKey": "$STEP_PLAN_API_KEY",
       "compat": {
-        "supportsStore": false,
-        "maxTokensField": "max_tokens"
+        "forceAdaptiveThinking": true
       },
       "models": [
         {
@@ -26,10 +25,10 @@
           },
           "input": ["text", "image"],
           "cost": {
-            "input": 1,
-            "output": 2.7,
-            "cacheRead": 0.1,
-            "cacheWrite": 0
+            "input": 2,
+            "output": 5.4,
+            "cacheRead": 0.2,
+            "cacheWrite": 2
           },
           "promptCache": {
             "short": 600
