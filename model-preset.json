@@ -4,13 +4,13 @@
     {
       "provider": "openai-codex",
       "model": "gpt-6.2-sol",
-      "thinkingLevel": "medium",
-      "default": true
+      "thinkingLevel": "medium"
     },
     {
       "provider": "stepfun",
       "model": "step-5",
-      "thinkingLevel": "medium"
+      "thinkingLevel": "max",
+      "default": true
     },
     {
       "provider": "minimax-cn",
