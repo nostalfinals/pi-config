@@ -2,14 +2,9 @@
   "shortcut": "ctrl+k",
   "presets": [
     {
-      "provider": "openai-codex",
-      "model": "gpt-6.2-sol",
-      "thinkingLevel": "medium"
-    },
-    {
       "provider": "stepfun",
       "model": "step-5",
-      "thinkingLevel": "max",
+      "thinkingLevel": "xhigh",
       "default": true
     },
     {

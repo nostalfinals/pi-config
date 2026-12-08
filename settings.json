@@ -2,9 +2,9 @@
   "lastChangelogVersion": "1.8.0",
   "theme": "catppuccin-mocha",
   "quietStartup": "header",
-  "defaultProvider": "claude-code",
-  "defaultModel": "claude-opus-5-5",
-  "defaultThinkingLevel": "medium",
+  "defaultProvider": "stepfun",
+  "defaultModel": "step-5",
+  "defaultThinkingLevel": "xhigh",
   "cacheWarming": "idle",
   "hideThinkingBlock": true,
   "packages": [

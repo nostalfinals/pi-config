@@ -1,6 +1,6 @@
 {
   "useSummaryTitlesAsThinkingTitle": true,
-  "previewLines": 2,
+  "previewLines": 0,
   "animationIntervalMs": 90,
   "animationStyle": "gradient"
 }
