@@ -39,6 +39,15 @@
         }
       ]
     },
+    "minimax-cn": {
+      "modelOverrides": {
+        "MiniMax-M4": {
+          "promptCache": {
+            "short": 300
+          }
+        }
+      }
+    },
     "kimi-coding": {
       "modelOverrides": {
         "kimi-for-coding": {
