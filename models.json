@@ -39,37 +39,6 @@
         }
       ]
     },
-    "minimax-cn": {
-      "models": [
-        {
-          "id": "MiniMax-M4",
-          "name": "MiniMax-M4",
-          "api": "anthropic-messages",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "off": null,
-            "minimal": null,
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh",
-            "max": "max"
-          },
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "input": ["text", "image"],
-          "cost": {
-            "input": 0.747,
-            "output": 2.988,
-            "cacheRead": 0.0448,
-            "cacheWrite": 0
-          },
-          "contextWindow": 1000000,
-          "maxTokens": 262144
-        }
-      ]
-    },
     "kimi-coding": {
       "modelOverrides": {
         "kimi-for-coding": {
