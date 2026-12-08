@@ -3,12 +3,9 @@
   "providers": {
     "stepfun": {
       "name": "StepFun",
-      "baseUrl": "https://api.stepfun.ai/step_plan",
-      "api": "anthropic-messages",
+      "baseUrl": "https://api.stepfun.ai/step_plan/v1",
+      "api": "openai-completions",
       "apiKey": "$STEP_PLAN_API_KEY",
-      "compat": {
-        "forceAdaptiveThinking": true
-      },
       "models": [
         {
           "id": "step-5",
