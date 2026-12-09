@@ -23,6 +23,7 @@
 !/keybindings.json
 !/compact-thinking.json
 !/model-preset.json
+!/per-model-instructions.json
 !/models.json
 !/openai-fast.json
 !/collab.json

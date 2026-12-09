@@ -10,7 +10,13 @@ import {
   visibleWidth,
 } from "@earendil-works/pi-tui";
 import { formatTokens, formatWorkspace } from "./format";
-import { getLatestCacheHitRate, getSessionCost } from "./session";
+import {
+  formatCredits,
+  getLatestCacheHitRate,
+  getSessionCost,
+  getStep5Credits,
+  isStepPlanSubscription,
+} from "./session";
 import type { GitInfo } from "./types";
 
 export function installFooter(
@@ -52,9 +58,14 @@ export function installFooter(
           usage?.tokens == null ? "?" : formatTokens(usage.tokens),
         );
 
-        const cost = model && !ctx.modelRegistry.isUsingOAuth(model)
-          ? theme.fg("muted", `$${getSessionCost(ctx).toFixed(2)}`)
-          : "";
+        const step5Plan = model?.provider === "stepfun" &&
+          model.id === "step-5" &&
+          isStepPlanSubscription(ctx);
+        const billing = step5Plan
+          ? `${theme.fg("dim", "credit")} ${theme.fg("muted", formatCredits(getStep5Credits(ctx)))}`
+          : model && !ctx.modelRegistry.isUsingOAuth(model) && !isStepPlanSubscription(ctx)
+            ? theme.fg("muted", `$${getSessionCost(ctx).toFixed(2)}`)
+            : "";
         const contextFull = [
           theme.fg("dim", "ctx"),
           contextPercent,
@@ -101,15 +112,15 @@ export function installFooter(
         const modelCompact = theme.fg("muted", model?.name ?? "no-model");
 
         const candidates = [
-          { left: join([workspace, contextFull, cacheHit, cost, ...statuses, expanded]), right: modelFull },
-          { left: join([workspaceWithoutPr, contextFull, cacheHit, cost, expanded]), right: modelFull },
-          { left: join([workspaceWithoutPr, contextCompact, cacheHit, cost, expanded]), right: modelFull },
+          { left: join([workspace, contextFull, cacheHit, billing, ...statuses, expanded]), right: modelFull },
+          { left: join([workspaceWithoutPr, contextFull, cacheHit, billing, expanded]), right: modelFull },
+          { left: join([workspaceWithoutPr, contextCompact, cacheHit, billing, expanded]), right: modelFull },
           {
             left: join([
               gitInfo.branch ? theme.fg("muted", gitInfo.branch) : workspaceParts[0]!,
               contextPercent,
               cacheHit,
-              cost,
+              billing,
               expanded,
             ]),
             right: modelCompact,
