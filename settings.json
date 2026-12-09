@@ -4,7 +4,7 @@
   "quietStartup": "header",
   "defaultProvider": "stepfun",
   "defaultModel": "step-5",
-  "defaultThinkingLevel": "xhigh",
+  "defaultThinkingLevel": "max",
   "cacheWarming": "idle",
   "hideThinkingBlock": true,
   "packages": [
