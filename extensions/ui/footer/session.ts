@@ -4,8 +4,8 @@ import { isStep5PeakTime } from "../../step5-billing";
 
 const STEP5_CREDIT_RATES = {
   input: 7,
-  output: 20,
-  cacheRead: 0.35,
+  output: 18.9,
+  cacheRead: 0.7,
   cacheWrite: 7,
 } as const;
 
@@ -25,8 +25,9 @@ export function getStep5Credits(ctx: ExtensionContext): number {
   const addUsage = (usage: Usage, timestamp: number) => {
     if (!Number.isFinite(timestamp)) return;
     const peakMultiplier = isStep5PeakTime(timestamp) ? 2 : 1;
-    // 1 CNY = 1M credits, so each CNY-per-million-token rate is also
-    // numerically millions of credits per million tokens.
+    // International Step Plan converts approximately $1 to 7M credits.
+    // Step 5 API rates are $1 input, $0.10 cache read, and $2.70 output
+    // per million tokens, giving 7 / 0.7 / 18.9 credits per million tokens.
     credits += (
       usage.input * STEP5_CREDIT_RATES.input +
       usage.output * STEP5_CREDIT_RATES.output +
@@ -50,18 +51,9 @@ export function getStep5Credits(ctx: ExtensionContext): number {
 }
 
 export function formatCredits(credits: number): string {
-  const format = (value: number) => {
-    const rounded = Math.round(value * 10) / 10;
-    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
-  };
-
   const millions = credits / 1_000_000;
-  if (Math.round(millions * 10) / 10 >= 1) return `${format(millions)}M`;
-
-  const thousands = credits / 1_000;
-  if (Math.round(thousands * 10) / 10 >= 1) return `${format(thousands)}k`;
-
-  return format(credits);
+  const rounded = Math.round(millions * 10) / 10;
+  return `${Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1)}M`;
 }
 
 export function getSessionCost(ctx: ExtensionContext) {

@@ -4,7 +4,7 @@
     {
       "provider": "stepfun",
       "model": "step-5",
-      "thinkingLevel": "max",
+      "thinkingLevel": "xhigh",
       "default": true
     },
     {

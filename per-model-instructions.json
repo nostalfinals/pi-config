@@ -1,9 +1,5 @@
 {
   "stepfun/step-5": [
-    "Gather information deliberately. Do not spam multiple information-fetching tool calls (web searches, file searches, grep, shell commands, etc.) with substantially overlapping scope, especially in parallel.",
-    "",
-    "Start with small, concrete, targeted searches. Broaden the scope only when the narrower search does not provide enough information. Parallelize searches only when they cover meaningfully different questions or sources and their results are expected to complement each other.",
-    "",
-    "Avoid fetching large amounts of data speculatively. Tool results consume context just like other input, so broad or redundant searches can quickly pollute the context window and increase cost. Once you have enough evidence to proceed, stop searching and use what you already have."
+    "Gather information wisely. Don't spam multiple information-fetching tool calls (web searches, bash search/grepping, etc.) with overlapping scope in parallel. Start with a small and concrete search, and only broaden the scope when the smaller one is insufficient. Searches with overly broad scope, especially when run in parallel, can quickly pollute the context window and increase cost. Once you have enough information to proceed, stop searching and use what you already have."
   ]
 }
