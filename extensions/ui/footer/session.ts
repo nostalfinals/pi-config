@@ -2,9 +2,17 @@ import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 
 export function getSessionCost(ctx: ExtensionContext) {
   let cost = 0;
-  for (const entry of ctx.sessionManager.getBranch()) {
-    if (entry.type === "message" && entry.message.role === "assistant") {
-      cost += entry.message.usage.cost.total;
+  for (const entry of ctx.sessionManager.getEntries()) {
+    if (entry.type === "usage") {
+      cost += entry.usage.cost.total;
+    } else if (entry.type === "compaction" || entry.type === "branch_summary") {
+      cost += entry.usage?.cost.total ?? 0;
+    } else if (entry.type === "message") {
+      if (entry.message.role === "assistant") {
+        cost += entry.message.usage.cost.total;
+      } else if (entry.message.role === "toolResult" && entry.message.usage) {
+        cost += entry.message.usage.cost.total;
+      }
     }
   }
   return cost;

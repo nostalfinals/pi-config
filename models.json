@@ -24,7 +24,7 @@
           "cost": {
             "input": 2,
             "output": 5.4,
-            "cacheRead": 0.2,
+            "cacheRead": 0.1,
             "cacheWrite": 2
           },
           "promptCache": {
