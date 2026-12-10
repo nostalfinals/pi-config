@@ -1,5 +1,1 @@
-{
-  "stepfun/step-5": [
-    "Gather information wisely. Don't spam multiple information-fetching tool calls (web searches, bash search/grepping, etc.) with overlapping scope in parallel. Start with a small and concrete search, and only broaden the scope when the smaller one is insufficient. Searches with overly broad scope, especially when run in parallel, can quickly pollute the context window and increase cost. Once you have enough information to proceed, stop searching and use what you already have."
-  ]
-}
+{}
