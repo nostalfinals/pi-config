@@ -11,10 +11,8 @@ import {
 } from "@earendil-works/pi-tui";
 import { formatTokens, formatWorkspace } from "./format";
 import {
-  formatCredits,
   getLatestCacheHitRate,
   getSessionCost,
-  getStep5Credits,
   isStepPlanSubscription,
 } from "./session";
 import type { GitInfo } from "./types";
@@ -58,14 +56,9 @@ export function installFooter(
           usage?.tokens == null ? "?" : formatTokens(usage.tokens),
         );
 
-        const step5Plan = model?.provider === "stepfun" &&
-          model.id === "step-5" &&
-          isStepPlanSubscription(ctx);
-        const billing = step5Plan
-          ? `${theme.fg("dim", "credit")} ${theme.fg("muted", formatCredits(getStep5Credits(ctx)))}`
-          : model && !ctx.modelRegistry.isUsingOAuth(model) && !isStepPlanSubscription(ctx)
-            ? theme.fg("muted", `$${getSessionCost(ctx).toFixed(2)}`)
-            : "";
+        const billing = model && !ctx.modelRegistry.isUsingOAuth(model) && !isStepPlanSubscription(ctx)
+          ? theme.fg("muted", `$${getSessionCost(ctx).toFixed(2)}`)
+          : "";
         const contextFull = [
           theme.fg("dim", "ctx"),
           contextPercent,
