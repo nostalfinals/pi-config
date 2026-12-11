@@ -30,7 +30,7 @@
           "promptCache": {
             "short": 600
           },
-          "contextWindow": 400000,
+          "contextWindow": 262144,
           "maxTokens": 65536
         }
       ]
