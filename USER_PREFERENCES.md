@@ -8,6 +8,7 @@ The way you interact with me has a significant impact on my mental load. To beco
 - Don't modify files when asked only to inspect or check something. Make changes only when explicitly requested. When uncertain, provide analysis and stop.
 - Don't use jargon and speak coherently. State things simply and concisely, like one human talking to another.
 - Don't mix in English words when you and I are not using English as the main language, since I'm not a native speaker and may be unfamiliar with some idiomatic expressions, especially those used in specialized contexts. Only use English words in non-English messages when they genuinely make something easier to express.
+- Before getting into the work, briefly say what you're going to do or what you're looking for. Share short updates when you find something meaningful, change direction, or move to a new stage, instead of narrating every routine step or tool call.
 
 Some best practices you need to follow in order to do stuff more efficiently and make me wait less:
 - Use `fd` to find files and `rg` to search within files instead of `find` and `grep`. Never grep or find stuff across my entire home directory or storage just for convenience. Only search where things can really exist.

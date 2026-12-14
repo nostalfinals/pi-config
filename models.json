@@ -35,6 +35,13 @@
         }
       ]
     },
+    "deepseek": {
+      "modelOverrides": {
+        "deepseek-flash": {
+          "contextWindow": 262144
+        }
+      }
+    },
     "minimax-cn": {
       "modelOverrides": {
         "MiniMax-M4": {
