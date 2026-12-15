@@ -1,5 +1,7 @@
 {
   "tui.editor.deleteToLineEnd": [],
+  "tui.editor.deleteWordForward": ["ctrl+delete", "alt+d", "alt+delete"],
+  "tui.editor.deleteWordBackward": ["ctrl+backspace", "ctrl+w", "alt+backspace"],
   "tui.editor.cursorLineEnd": ["end"],
   "tui.input.tab": ["tab"],
   "app.thinking.cycle": ["ctrl+t"],
