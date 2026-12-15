@@ -47,7 +47,8 @@
         "MiniMax-M4": {
           "promptCache": {
             "short": 300
-          }
+          },
+          "contextWindow": 262144
         }
       }
     },
