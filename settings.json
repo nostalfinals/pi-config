@@ -14,10 +14,5 @@
     "showTerminalProgress": true,
     "showImages": false
   },
-  "tuiMode": "fullscreen",
-  "extensions": [
-    "-extensions/web-search.ts",
-    "-extensions/gh-grep.ts",
-    "-extensions/context7.ts"
-  ]
+  "tuiMode": "fullscreen"
 }
