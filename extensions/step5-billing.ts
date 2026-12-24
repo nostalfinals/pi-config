@@ -5,7 +5,7 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 const BEIJING_OFFSET_MS = 8 * 60 * 60 * 1000;
 
 /** Step Plan peak hours in Beijing: Mon-Fri 09:00-12:00 and 14:00-18:00. */
-export function isStep5PeakTime(timestamp: number): boolean {
+export function isStepPlanPeakTime(timestamp: number): boolean {
   const beijing = new Date(timestamp + BEIJING_OFFSET_MS);
   const weekday = beijing.getUTCDay();
   const hour = beijing.getUTCHours();
@@ -13,9 +13,9 @@ export function isStep5PeakTime(timestamp: number): boolean {
     ((hour >= 9 && hour < 12) || (hour >= 14 && hour < 18));
 }
 
-/** models.json stores the Plan peak rates; off-peak requests cost half as much. */
-export function getStep5Cost(cost: Model<Api>["cost"], timestamp: number): Model<Api>["cost"] {
-  const multiplier = isStep5PeakTime(timestamp) ? 1 : 0.5;
+/** models.json stores off-peak rates; peak requests cost twice as much. */
+export function getStepPlanCost(cost: Model<Api>["cost"], timestamp: number): Model<Api>["cost"] {
+  const multiplier = isStepPlanPeakTime(timestamp) ? 2 : 1;
   return {
     ...cost,
     input: cost.input * multiplier,
@@ -26,9 +26,9 @@ export function getStep5Cost(cost: Model<Api>["cost"], timestamp: number): Model
   };
 }
 
-function isStep5PlanModel(model: Model<Api>): boolean {
+function isStepPlanModel(model: Model<Api>): boolean {
   return model.provider === "stepfun" &&
-    model.id === "step-5" &&
+    (model.id === "step-5" || model.id === "deepseek-v4.1-flash") &&
     /\/step_plan(?:\/|$)/u.test(model.baseUrl);
 }
 
@@ -38,8 +38,8 @@ export default function (pi: ExtensionAPI) {
   pi.registerProvider("stepfun", {
     api: "openai-completions",
     streamSimple(model, context, options) {
-      const requestModel = isStep5PlanModel(model)
-        ? { ...model, cost: getStep5Cost(model.cost, Date.now()) }
+      const requestModel = isStepPlanModel(model)
+        ? { ...model, cost: getStepPlanCost(model.cost, Date.now()) }
         : model;
       return api.streamSimple(requestModel, context, options);
     },

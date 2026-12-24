@@ -16,6 +16,11 @@
       "provider": "deepseek",
       "model": "deepseek-flash",
       "thinkingLevel": "high"
+    },
+    {
+      "provider": "stepfun",
+      "model": "deepseek-v4.1-flash",
+      "thinkingLevel": "high"
     }
   ]
 }

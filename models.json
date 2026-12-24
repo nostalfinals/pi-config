@@ -22,16 +22,43 @@
           },
           "input": ["text", "image"],
           "cost": {
-            "input": 2,
-            "output": 5.4,
-            "cacheRead": 0.1,
-            "cacheWrite": 2
+            "input": 1,
+            "output": 2.7,
+            "cacheRead": 0.05,
+            "cacheWrite": 1
           },
           "promptCache": {
             "short": 600
           },
           "contextWindow": 262144,
           "maxTokens": 65536
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": null,
+            "max": "max"
+          },
+          "input": ["text", "image"],
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.003,
+            "cacheWrite": 0.15
+          },
+          "compat": {
+            "supportsReasoningEffort": true,
+            "maxTokensField": "max_tokens"
+          },
+          "contextWindow": 262144,
+          "maxTokens": 384000
         }
       ]
     },
