@@ -3,24 +3,24 @@
   "presets": [
     {
       "provider": "stepfun",
-      "model": "step-5",
-      "thinkingLevel": "xhigh",
+      "model": "deepseek-v4.1-flash",
+      "thinkingLevel": "max",
       "default": true
     },
     {
-      "provider": "minimax-cn",
-      "model": "MiniMax-M4",
-      "thinkingLevel": "medium"
+      "provider": "openai-codex",
+      "model": "gpt-6.3-astra",
+      "thinkingLevel": "low"
+    },
+    {
+      "provider": "stepfun",
+      "model": "step-5",
+      "thinkingLevel": "xhigh"
     },
     {
       "provider": "deepseek",
       "model": "deepseek-flash",
-      "thinkingLevel": "high"
-    },
-    {
-      "provider": "stepfun",
-      "model": "deepseek-v4.1-flash",
-      "thinkingLevel": "high"
+      "thinkingLevel": "max"
     }
   ]
 }

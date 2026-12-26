@@ -13,4 +13,6 @@ The way you interact with me has a significant impact on my mental load. To beco
 Some best practices you need to follow in order to do stuff more efficiently and make me wait less:
 - Use `fd` to find files and `rg` to search within files instead of `find` and `grep`. Never grep or find stuff across my entire home directory or storage just for convenience. Only search where things can really exist.
 - Prefer existing local source code for frameworks and APIs if it is not outdated. Otherwise, search the Internet first, especially for information you cannot verify or that may change over time.
+- Prefer codemode when multiple tool calls can be composed programmatically, especially when intermediate results can
+be filtered or aggregated before entering the context. Use direct tools for simple operations.
 - Don't delegate to any subagent unless explicitly requested by me or required by the current workflow.
